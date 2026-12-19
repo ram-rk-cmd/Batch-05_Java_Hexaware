@@ -1,5 +1,21 @@
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 1 – Logistics Shipment Analysis
+<img width="327" height="56" alt="set1_q06" src="https://github.com/user-attachments/assets/d9413f45-d826-408d-a614-8bac01bdb374" />
+<img width="347" height="108" alt="set1_q05" src="https://github.com/user-attachments/assets/3a6066a1-d9d2-472c-aa27-7d762aca962e" />
+<img width="655" height="134" alt="set1_q04" src="https://github.com/user-attachments/assets/5fc4c75c-f6df-47a2-b058-d4329aad5a99" />
+<img width="317" height="108" alt="set1_q03" src="https://github.com/user-attachments/assets/ae68f15d-94b0-4baf-bb7e-5856c60b0a28" />
+<img width="303" height="56" alt="set1_q02" src="https://github.com/user-attachments/assets/bd70d541-8568-4f7a-9b6e-db9935bdda7a" />
+<img width="563" height="82" alt="set1_q01" src="https://github.com/user-attachments/assets/55711c49-4ac2-4c3d-9dca-4bb9aefdcb8a" />
+<img width="220" height="56" alt="set1_q15" src="https://github.com/user-attachments/assets/92a1ea72-69b0-40c7-93df-5a87461094d0" />
+<img width="220" height="82" alt="set1_q14" src="https://github.com/user-attachments/assets/13757508-649e-4e91-ba7e-908e320e2114" />
+<img width="230" height="56" alt="set1_q13" src="https://github.com/user-attachments/assets/f83d1ed8-0b38-487c-9d57-af76a26460b5" />
+<img width="246" height="56" alt="set1_q12" src="https://github.com/user-attachments/assets/2536bffa-a591-480c-a615-fcc165d4f4b9" />
+<img width="230" height="56" alt="set1_q11" src="https://github.com/user-attachments/assets/d7869420-df0a-4a05-b785-98b665fcb7d9" />
+<img width="427" height="108" alt="set1_q10" src="https://github.com/user-attachments/assets/9057a235-9d9c-41bd-8eee-9b07e0f67bda" />
+<img width="309" height="108" alt="set1_q09" src="https://github.com/user-attachments/assets/f251de71-ac28-4e6f-99b0-cf0a8318c584" />
+<img width="514" height="82" alt="set1_q08" src="https://github.com/user-attachments/assets/5c4f6d54-085a-4853-bdd7-1c9e40f73569" />
+<img width="283" height="82" alt="set1_q07" src="https://github.com/user-attachments/assets/992e807e-0580-4da2-82e4-1327dce9a495" />
+
 
 ### Database Setup
 
