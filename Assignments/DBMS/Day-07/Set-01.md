@@ -139,6 +139,11 @@ WHERE s.delivered_date IS NOT NULL
   AND DATEDIFF(s.delivered_date, s.expected_date) > 2;
 ```
 
+| shipment_id | carrier_name | expected_date | delivered_date | delay_days |
+| --- | --- | --- | --- | --- |
+| 1001 | FastTrack Express | 2026-10-03 | 2026-10-06 | 3 |
+| 1003 | BlueWing Cargo | 2026-10-05 | 2026-10-09 | 4 |
+
 ### 2. Hubs with No Outbound Shipments (LEFT JOIN)
 
 ```sql
@@ -150,6 +155,10 @@ LEFT JOIN shipments s ON h.hub_id = s.origin_hub_id
 WHERE s.shipment_id IS NULL;
 ```
 
+| hub_id | hub_name | city |
+| --- | --- | --- |
+| 3 | Coimbatore Hub | Coimbatore |
+
 ### 3. Employees with Their Supervisors (Self Join – LEFT JOIN)
 
 ```sql
@@ -159,6 +168,12 @@ SELECT e.employee_name AS employee,
 FROM employees e
 LEFT JOIN employees m ON e.supervisor_id = m.employee_id;
 ```
+
+| employee | employee_role | supervisor |
+| --- | --- | --- |
+| Suresh | Regional Manager | Top Level |
+| Meena | Hub Lead | Suresh |
+| Anitha | Dispatcher | Meena |
 
 ### 4. All Shipments with Customer Name, Origin Hub, and Destination Hub (INNER JOIN)
 
@@ -176,6 +191,13 @@ INNER JOIN hubs dh ON s.dest_hub_id = dh.hub_id
 ORDER BY s.shipment_id;
 ```
 
+| shipment_id | customer_name | origin_hub | destination_hub | shipping_cost | status |
+| --- | --- | --- | --- | --- | --- |
+| 1001 | Arun | Chennai Hub | Chennai Hub | 1200.00 | Delivered |
+| 1002 | Arun | Chennai Hub | Salem Hub | 1800.00 | Delivered |
+| 1003 | Arun | Salem Hub | Coimbatore Hub | 2500.00 | Delivered |
+| 1004 | Priya | Salem Hub | Chennai Hub | 1500.00 | In Transit |
+
 ### 5. All Carriers and Their Total Shipments, Including Unused Carriers (RIGHT JOIN)
 
 ```sql
@@ -186,6 +208,12 @@ FROM shipments s
 RIGHT JOIN carriers c ON s.carrier_id = c.carrier_id
 GROUP BY c.carrier_id, c.carrier_name;
 ```
+
+| carrier_id | carrier_name | total_shipments |
+| --- | --- | --- |
+| 101 | FastTrack Express | 2 |
+| 102 | BlueWing Cargo | 2 |
+| 103 | SwiftLine Logistics | 0 |
 
 ### 6. Customers with No Shipments (LEFT JOIN)
 
@@ -198,6 +226,10 @@ LEFT JOIN shipments s ON cu.customer_id = s.customer_id
 WHERE s.shipment_id IS NULL;
 ```
 
+| customer_id | customer_name | city |
+| --- | --- | --- |
+| 3 | Kavin | Coimbatore |
+
 ### 7. Shipments That Have No Delivery Events Recorded (LEFT JOIN)
 
 ```sql
@@ -208,6 +240,11 @@ FROM shipments s
 LEFT JOIN delivery_events de ON s.shipment_id = de.shipment_id
 WHERE de.event_id IS NULL;
 ```
+
+| shipment_id | status | ship_date |
+| --- | --- | --- |
+| 1002 | Delivered | 2026-10-02 |
+| 1004 | In Transit | 2026-10-05 |
 
 ### 8. Total Revenue and Average Shipping Cost per Carrier (INNER JOIN)
 
@@ -222,6 +259,11 @@ GROUP BY c.carrier_id, c.carrier_name
 ORDER BY total_revenue DESC;
 ```
 
+| carrier_name | shipments_count | total_revenue | avg_shipping_cost |
+| --- | --- | --- | --- |
+| BlueWing Cargo | 2 | 4000.00 | 2000.00 |
+| FastTrack Express | 2 | 3000.00 | 1500.00 |
+
 ### 9. Pairs of Employees Working in the Same Hub (Self Join – INNER JOIN)
 
 ```sql
@@ -235,6 +277,12 @@ INNER JOIN employees e2
 INNER JOIN hubs h ON e1.hub_id = h.hub_id;
 ```
 
+| employee_1 | employee_2 | hub_name |
+| --- | --- | --- |
+| Suresh | Meena | Chennai Hub |
+| Suresh | Anitha | Chennai Hub |
+| Meena | Anitha | Chennai Hub |
+
 ### 10. All Destination Hubs with Latest Delivery Date (RIGHT JOIN)
 
 ```sql
@@ -245,6 +293,12 @@ FROM shipments s
 RIGHT JOIN hubs dh ON s.dest_hub_id = dh.hub_id
 GROUP BY dh.hub_id, dh.hub_name;
 ```
+
+| destination_hub | inbound_shipments | latest_delivery_date |
+| --- | --- | --- |
+| Chennai Hub | 2 | 2026-10-06 |
+| Salem Hub | 1 | 2026-10-04 |
+| Coimbatore Hub | 1 | 2026-10-09 |
 
 ---
 
@@ -268,6 +322,10 @@ WHERE NOT EXISTS (
 );
 ```
 
+| customer_id | customer_name |
+| --- | --- |
+| 1 | Arun |
+
 ### 12. Carriers Whose Average Delay Is Above the Overall Average (Subquery with AVG)
 
 ```sql
@@ -284,6 +342,10 @@ HAVING AVG(DATEDIFF(s.delivered_date, s.expected_date)) > (
 );
 ```
 
+| carrier_name | avg_delay_days |
+| --- | --- |
+| BlueWing Cargo | 4.00 |
+
 ### 13. Customers Who Have Shipped Using `FastTrack Express` (IN)
 
 ```sql
@@ -297,6 +359,10 @@ WHERE customer_id IN (
     WHERE c.carrier_name = 'FastTrack Express'
 );
 ```
+
+| customer_id | customer_name |
+| --- | --- |
+| 1 | Arun |
 
 ### 14. Shipments Costing More Than ANY Shipment Sent from `Salem Hub` (ANY)
 
@@ -312,6 +378,11 @@ WHERE shipping_cost > ANY (
 );
 ```
 
+| shipment_id | shipping_cost |
+| --- | --- |
+| 1002 | 1800.00 |
+| 1003 | 2500.00 |
+
 ### 15. Shipments Costing More Than ALL Shipments by `FastTrack Express` (ALL)
 
 ```sql
@@ -325,6 +396,10 @@ WHERE shipping_cost > ALL (
     WHERE c.carrier_name = 'FastTrack Express'
 );
 ```
+
+| shipment_id | shipping_cost |
+| --- | --- |
+| 1003 | 2500.00 |
 
 ---
 
@@ -400,6 +475,11 @@ WHERE s.shipping_cost = (
 )
 ORDER BY h.hub_name;
 ```
+
+| origin_hub | shipment_id | second_highest_cost |
+| --- | --- | --- |
+| Chennai Hub | 1001 | 1200.00 |
+| Salem Hub | 1004 | 1500.00 |
 
 ---
 

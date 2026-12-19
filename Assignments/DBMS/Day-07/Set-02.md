@@ -124,6 +124,11 @@ INNER JOIN branches b ON l.branch_id = b.branch_id
 WHERE l.overdue_instalments > 3;
 ```
 
+| loan_id | customer_name | branch_name | loan_type | overdue_instalments | loan_amount |
+| --- | --- | --- | --- | --- | --- |
+| 502 | Arun | Salem West | Car Loan | 4 | 800000.00 |
+| 503 | Priya | Salem West | Personal Loan | 5 | 300000.00 |
+
 ### 2. Customers with Loans in More Than One Branch
 
 ```sql
@@ -135,6 +140,11 @@ INNER JOIN loans l ON c.customer_id = l.customer_id
 GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(DISTINCT l.branch_id) > 1;
 ```
+
+| customer_id | customer_name | branch_count |
+| --- | --- | --- |
+| 1 | Arun | 2 |
+| 2 | Priya | 2 |
 
 ### 3. Guarantors Who Are Also Borrowers (Self Join via `loans` / `guarantors`)
 
@@ -149,6 +159,13 @@ INNER JOIN customers c ON c.customer_id = g.guarantor_customer_id
 WHERE g.loan_id <> l.loan_id;
 ```
 
+| customer_id | customer_name | guaranteed_loan_id | own_loan_id |
+| --- | --- | --- | --- |
+| 2 | Priya | 501 | 503 |
+| 2 | Priya | 501 | 504 |
+| 1 | Arun | 503 | 501 |
+| 1 | Arun | 503 | 502 |
+
 ### 4. Branches with No Loans (LEFT JOIN)
 
 ```sql
@@ -160,6 +177,10 @@ LEFT JOIN loans l ON b.branch_id = l.branch_id
 WHERE l.loan_id IS NULL;
 ```
 
+| branch_id | branch_name | city |
+| --- | --- | --- |
+| 3 | Coimbatore North | Coimbatore |
+
 ### 5. Customers with No Loans (LEFT JOIN)
 
 ```sql
@@ -170,6 +191,10 @@ FROM customers c
 LEFT JOIN loans l ON c.customer_id = l.customer_id
 WHERE l.loan_id IS NULL;
 ```
+
+| customer_id | customer_name | city |
+| --- | --- | --- |
+| 3 | Kavin | Coimbatore |
 
 ### 6. Total Loan Amount and Total Repaid Amount per Loan (LEFT JOIN)
 
@@ -184,6 +209,13 @@ LEFT JOIN repayments r ON l.loan_id = r.loan_id
 GROUP BY l.loan_id, c.customer_name, l.loan_amount;
 ```
 
+| loan_id | customer_name | loan_amount | total_repaid |
+| --- | --- | --- | --- |
+| 501 | Arun | 2500000.00 | 25000.00 |
+| 502 | Arun | 800000.00 | 15000.00 |
+| 503 | Priya | 300000.00 | 10000.00 |
+| 504 | Priya | 600000.00 | 0.00 |
+
 ### 7. Loans with Zero Repayments Recorded (LEFT JOIN)
 
 ```sql
@@ -197,6 +229,10 @@ LEFT JOIN repayments r ON l.loan_id = r.loan_id
 WHERE r.repayment_id IS NULL;
 ```
 
+| loan_id | customer_name | loan_amount | status |
+| --- | --- | --- | --- |
+| 504 | Priya | 600000.00 | Active |
+
 ### 8. All Branches with Loan Count and Total Exposure (RIGHT JOIN)
 
 ```sql
@@ -207,6 +243,12 @@ FROM loans l
 RIGHT JOIN branches b ON l.branch_id = b.branch_id
 GROUP BY b.branch_id, b.branch_name;
 ```
+
+| branch_name | total_loans | total_exposure |
+| --- | --- | --- |
+| Chennai Main | 2 | 3100000.00 |
+| Salem West | 2 | 1100000.00 |
+| Coimbatore North | 0 | 0.00 |
 
 ### 9. Loans with Their Borrower and Guarantor Names
 
@@ -221,6 +263,13 @@ LEFT JOIN guarantors g ON l.loan_id = g.loan_id
 LEFT JOIN customers g_cust ON g.guarantor_customer_id = g_cust.customer_id;
 ```
 
+| loan_id | borrower_name | guarantor_name | relationship |
+| --- | --- | --- | --- |
+| 501 | Arun | Priya | Sister |
+| 502 | Arun | Kavin | Friend |
+| 503 | Priya | Arun | Colleague |
+| 504 | Priya | NULL | NULL |
+
 ### 10. Active Loans and Latest Repayment Date per Customer
 
 ```sql
@@ -233,6 +282,11 @@ LEFT JOIN repayments r ON l.loan_id = r.loan_id
 WHERE l.status = 'Active'
 GROUP BY c.customer_name, l.loan_id;
 ```
+
+| customer_name | loan_id | latest_repayment_date |
+| --- | --- | --- |
+| Arun | 501 | 2026-12-04 |
+| Priya | 504 | NULL |
 
 ---
 
@@ -255,6 +309,11 @@ HAVING SUM(l.loan_amount) > (
 );
 ```
 
+| customer_id | customer_name | branch_id | customer_branch_exposure |
+| --- | --- | --- | --- |
+| 1 | Arun | 1 | 2500000.00 |
+| 1 | Arun | 2 | 800000.00 |
+
 ### 12. Loans Above the Overall Bank Average Loan Amount (Uncorrelated Subquery)
 
 ```sql
@@ -268,6 +327,10 @@ WHERE l.loan_amount > (
     FROM loans
 );
 ```
+
+| loan_id | customer_name | loan_amount |
+| --- | --- | --- |
+| 501 | Arun | 2500000.00 |
 
 ---
 
@@ -293,6 +356,10 @@ AND NOT EXISTS (
 );
 ```
 
+| customer_id | customer_name |
+| --- | --- |
+| 2 | Priya |
+
 ---
 
 ## Part 4 – Nested Subquery
@@ -315,6 +382,10 @@ HAVING MAX(l.loan_amount) > (
     ) AS bm
 );
 ```
+
+| branch_id | branch_name | highest_loan |
+| --- | --- | --- |
+| 1 | Chennai Main | 2500000.00 |
 
 ---
 

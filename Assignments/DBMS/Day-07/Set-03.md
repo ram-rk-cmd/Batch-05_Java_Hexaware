@@ -160,6 +160,12 @@ GROUP BY p.product_id, p.product_name
 HAVING return_rate_pct > 10;
 ```
 
+| product_id | product_name | total_sold | total_returned | return_rate_pct |
+| --- | --- | --- | --- | --- |
+| 101 | Laptop | 5 | 1 | 20.00 |
+| 102 | Headphones | 10 | 2 | 20.00 |
+| 103 | Running Shoes | 4 | 1 | 25.00 |
+
 ### 2. Customers with Returns but No Refund (LEFT JOIN)
 
 ```sql
@@ -171,6 +177,10 @@ INNER JOIN returns r ON c.customer_id = r.customer_id
 LEFT JOIN refunds rf ON r.return_id = rf.return_id
 WHERE rf.refund_id IS NULL;
 ```
+
+| customer_id | customer_name | return_id |
+| --- | --- | --- |
+| 3 | Kavin | 203 |
 
 ### 3. Store with the Highest Refund Value
 
@@ -186,6 +196,10 @@ ORDER BY total_refund_value DESC
 LIMIT 1;
 ```
 
+| store_name | total_refund_value |
+| --- | --- |
+| Chennai Central | 50000.00 |
+
 ### 4. Employees and Their Managers (Self Join)
 
 ```sql
@@ -196,6 +210,12 @@ FROM employees e
 LEFT JOIN employees m ON e.manager_id = m.employee_id;
 ```
 
+| employee | role | manager |
+| --- | --- | --- |
+| Ramesh | Regional Manager | Top Level |
+| Lakshmi | Store Manager | Ramesh |
+| Kavya | Associate | Lakshmi |
+
 ### 5. All Products with Return Count (Including Never Returned)
 
 ```sql
@@ -205,6 +225,12 @@ FROM products p
 LEFT JOIN returns r ON p.product_id = r.product_id
 GROUP BY p.product_id, p.product_name;
 ```
+
+| product_name | return_events |
+| --- | --- |
+| Laptop | 1 |
+| Headphones | 1 |
+| Running Shoes | 1 |
 
 ### 6. Total Refund Value by Refund Mode
 
@@ -217,6 +243,12 @@ GROUP BY refund_mode
 ORDER BY total_refunded DESC;
 ```
 
+| refund_mode | refund_count | total_refunded |
+| --- | --- | --- |
+| Card | 1 | 50000.00 |
+| UPI | 1 | 4000.00 |
+| Store Credit | 1 | 500.00 |
+
 ### 7. Customers Who Purchased but Never Returned Anything
 
 ```sql
@@ -227,6 +259,11 @@ INNER JOIN sales s ON c.customer_id = s.customer_id
 LEFT JOIN returns r ON c.customer_id = r.customer_id
 WHERE r.return_id IS NULL;
 ```
+
+| customer_id | customer_name |
+| --- | --- |
+
+*(0 rows returned)*
 
 ### 8. Returns Older Than Their Refund Date vs Same/Later Date (Join Check)
 
@@ -239,6 +276,11 @@ FROM returns r
 INNER JOIN refunds rf ON r.return_id = rf.return_id;
 ```
 
+| return_id | return_date | refund_date | processing_days |
+| --- | --- | --- | --- |
+| 201 | 2026-10-10 | 2026-10-12 | 2 |
+| 202 | 2026-10-11 | 2026-10-13 | 2 |
+
 ### 9. Region-Wise Return Quantity Summary
 
 ```sql
@@ -249,6 +291,11 @@ INNER JOIN sales s ON st.store_id = s.store_id
 INNER JOIN returns r ON s.sale_id = r.sale_id
 GROUP BY st.region;
 ```
+
+| region | total_returned_qty |
+| --- | --- |
+| South | 3 |
+| West | 1 |
 
 ### 10. All Stores Including Stores with Zero Refunds (RIGHT JOIN)
 
@@ -261,6 +308,12 @@ INNER JOIN sales s ON r.sale_id = s.sale_id
 RIGHT JOIN stores st ON s.store_id = st.store_id
 GROUP BY st.store_id, st.store_name;
 ```
+
+| store_name | total_refund_amount |
+| --- | --- |
+| Chennai Central | 50000.00 |
+| Salem Junction | 4000.00 |
+| Bengaluru Indiranagar | 0.00 |
 
 ---
 
@@ -279,6 +332,11 @@ WHERE r.return_id NOT IN (
 );
 ```
 
+| return_id | reason |
+| --- | --- |
+
+*(0 rows returned)*
+
 *Why?* `x NOT IN (201, 202, NULL)` evaluates to `x <> 201 AND x <> 202 AND x <> NULL`. Because `x <> NULL` is `UNKNOWN`, the entire `WHERE` condition never evaluates to `TRUE`.
 
 ### Fix: Use `NOT EXISTS`
@@ -294,6 +352,10 @@ WHERE NOT EXISTS (
     WHERE rf.return_id = r.return_id
 );
 ```
+
+| return_id | reason |
+| --- | --- |
+| 203 | Wrong size |
 
 ---
 
@@ -325,6 +387,10 @@ WHERE sr.total_refund > ANY (
 );
 ```
 
+| store_name | region | total_refund |
+| --- | --- | --- |
+| Chennai Central | South | 50000.00 |
+
 ### 12. Stores Whose Total Refund Is Greater Than ALL Other Stores in the Same Region
 
 ```sql
@@ -351,6 +417,11 @@ WHERE sr.total_refund > ALL (
 );
 ```
 
+| store_name | region | total_refund |
+| --- | --- | --- |
+| Chennai Central | South | 50000.00 |
+| Bengaluru Indiranagar | West | 0.00 |
+
 ---
 
 ## Part 4 – Two Nested Subqueries
@@ -375,6 +446,10 @@ HAVING SUM(rf.refund_amount) > (
 );
 ```
 
+| product_name | product_refund_total |
+| --- | --- |
+| Laptop | 50000.00 |
+
 ### 14. Customers Who Returned a Product Priced Higher Than the Overall Average Product Price
 
 ```sql
@@ -393,6 +468,10 @@ WHERE c.customer_id IN (
     )
 );
 ```
+
+| customer_name |
+| --- |
+| Arun |
 
 ---
 
