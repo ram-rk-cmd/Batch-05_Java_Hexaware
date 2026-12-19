@@ -1,5 +1,19 @@
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 2 – Bank Loan Portfolio
+<img width="230" height="56" alt="set2_q13" src="https://github.com/user-attachments/assets/9551d0ab-f5d9-4972-8005-c65323a4f790" />
+<img width="316" height="56" alt="set2_q12" src="https://github.com/user-attachments/assets/d0a5727e-bfc7-4215-aed0-847546712c54" />
+<img width="513" height="82" alt="set2_q11" src="https://github.com/user-attachments/assets/4b6dfc1c-9a1e-41d1-80fc-10de06d17e24" />
+<img width="374" height="82" alt="set2_q10" src="https://github.com/user-attachments/assets/1200a1a3-89e1-42bd-9343-8d37370a1850" />
+<img width="438" height="134" alt="set2_q09" src="https://github.com/user-attachments/assets/3edf35a6-3b6a-40b3-86fa-0ad4ffa14573" />
+<img width="350" height="108" alt="set2_q08" src="https://github.com/user-attachments/assets/2f4bc9a3-db2c-43ce-b1ad-b6af8036b3c2" />
+<img width="396" height="56" alt="set2_q07" src="https://github.com/user-attachments/assets/1c7d402f-0579-4ac2-b5d7-3548b9147714" />
+<img width="418" height="134" alt="set2_q06" src="https://github.com/user-attachments/assets/5093e7f1-a177-4697-849f-0094bd0081dc" />
+<img width="327" height="56" alt="set2_q05" src="https://github.com/user-attachments/assets/4232cd9c-ae71-4af9-a21d-300c2bc5eaf7" />
+<img width="321" height="56" alt="set2_q04" src="https://github.com/user-attachments/assets/dd764861-bf0c-4d0f-ae44-9de90ae6424f" />
+<img width="482" height="134" alt="set2_q03" src="https://github.com/user-attachments/assets/e8d62234-f32f-4a88-9a62-632b488d5f2e" />
+<img width="342" height="82" alt="set2_q02" src="https://github.com/user-attachments/assets/046f3605-59ff-43da-9957-55c048b77839" />
+<img width="690" height="82" alt="set2_q01" src="https://github.com/user-attachments/assets/f79c5e50-4411-46e8-8a0e-b63027b4ae37" />
+<img width="306" height="56" alt="set2_q14" src="https://github.com/user-attachments/assets/b202462b-ce09-4c5e-ab88-ce9ae6c6a382" />
 
 ### Database Setup
 
