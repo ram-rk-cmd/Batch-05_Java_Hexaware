@@ -1,21 +1,5 @@
-<img width="224" height="82" alt="set3_q09" src="https://github.com/user-attachments/assets/9f1540b8-113d-475e-a443-baa49f35211a" />
-<img width="416" height="82" alt="set3_q08" src="https://github.com/user-attachments/assets/dd767b3c-358c-44ba-9526-c5f37f3387e1" />
-<img width="230" height="56" alt="set3_q07" src="https://github.com/user-attachments/assets/c18164dc-b4c4-4d6a-872f-ec62eb25d010" />
-<img width="341" height="108" alt="set3_q06" src="https://github.com/user-attachments/assets/83c742b1-408a-47dd-b5c3-66cc13b8701f" />
-<img width="231" height="108" alt="set3_q05" src="https://github.com/user-attachments/assets/a7e93a6b-72ff-46dd-aae7-f4b5aeb34606" />
-<img width="309" height="108" alt="set3_q04" src="https://github.com/user-attachments/assets/b3a99534-b5da-4af0-9395-9e1836613363" />
-<img width="264" height="56" alt="set3_q03" src="https://github.com/user-attachments/assets/7be56ea9-e1d0-49c8-aa92-cc2f0811fd3d" />
-<img width="314" height="56" alt="set3_q02" src="https://github.com/user-attachments/assets/1c2f2dea-1e45-4546-8c24-ac76e0a46b98" />
-<img width="539" height="108" alt="set3_q01" src="https://github.com/user-attachments/assets/16c1abe2-e6a4-44e4-a213-7b87b8dfb5f1" />
-<img width="220" height="56" alt="set3_not_in" src="https://github.com/user-attachments/assets/dd15121e-7416-4bc9-af16-93a2de2e2e44" />
-<img width="220" height="56" alt="set3_not_exists" src="https://github.com/user-attachments/assets/51a5c71e-f512-493e-977c-5fdcf24ccd68" />
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 3 – Retail Returns and Refunds
-<img width="220" height="56" alt="set3_q14" src="https://github.com/user-attachments/assets/b6d5cb31-5591-4c56-a69d-d31a387d10cf" />
-<img width="277" height="56" alt="set3_q13" src="https://github.com/user-attachments/assets/11ae483d-5901-459a-8d00-fa754270dae1" />
-<img width="343" height="82" alt="set3_q12" src="https://github.com/user-attachments/assets/5792c690-e310-489e-b4b8-7369e73f9444" />
-<img width="306" height="56" alt="set3_q11" src="https://github.com/user-attachments/assets/0c820a51-e9b3-4fb7-83b2-dc53b10c17e2" />
-<img width="316" height="108" alt="set3_q10" src="https://github.com/user-attachments/assets/60c3f383-4fbe-41e8-8e77-a6db14546894" />
 
 ### Database Setup
 
@@ -176,11 +160,7 @@ GROUP BY p.product_id, p.product_name
 HAVING return_rate_pct > 10;
 ```
 
-| product_id | product_name | total_sold | total_returned | return_rate_pct |
-| --- | --- | --- | --- | --- |
-| 101 | Laptop | 5 | 1 | 20.00 |
-| 102 | Headphones | 10 | 2 | 20.00 |
-| 103 | Running Shoes | 4 | 1 | 25.00 |
+<img width="539" height="108" alt="set3_q01" src="https://github.com/user-attachments/assets/16c1abe2-e6a4-44e4-a213-7b87b8dfb5f1" />
 
 ### 2. Customers with Returns but No Refund (LEFT JOIN)
 
@@ -194,9 +174,7 @@ LEFT JOIN refunds rf ON r.return_id = rf.return_id
 WHERE rf.refund_id IS NULL;
 ```
 
-| customer_id | customer_name | return_id |
-| --- | --- | --- |
-| 3 | Kavin | 203 |
+<img width="314" height="56" alt="set3_q02" src="https://github.com/user-attachments/assets/1c2f2dea-1e45-4546-8c24-ac76e0a46b98" />
 
 ### 3. Store with the Highest Refund Value
 
@@ -212,9 +190,7 @@ ORDER BY total_refund_value DESC
 LIMIT 1;
 ```
 
-| store_name | total_refund_value |
-| --- | --- |
-| Chennai Central | 50000.00 |
+<img width="264" height="56" alt="set3_q03" src="https://github.com/user-attachments/assets/7be56ea9-e1d0-49c8-aa92-cc2f0811fd3d" />
 
 ### 4. Employees and Their Managers (Self Join)
 
@@ -226,11 +202,7 @@ FROM employees e
 LEFT JOIN employees m ON e.manager_id = m.employee_id;
 ```
 
-| employee | role | manager |
-| --- | --- | --- |
-| Ramesh | Regional Manager | Top Level |
-| Lakshmi | Store Manager | Ramesh |
-| Kavya | Associate | Lakshmi |
+<img width="309" height="108" alt="set3_q04" src="https://github.com/user-attachments/assets/b3a99534-b5da-4af0-9395-9e1836613363" />
 
 ### 5. All Products with Return Count (Including Never Returned)
 
@@ -242,11 +214,7 @@ LEFT JOIN returns r ON p.product_id = r.product_id
 GROUP BY p.product_id, p.product_name;
 ```
 
-| product_name | return_events |
-| --- | --- |
-| Laptop | 1 |
-| Headphones | 1 |
-| Running Shoes | 1 |
+<img width="231" height="108" alt="set3_q05" src="https://github.com/user-attachments/assets/a7e93a6b-72ff-46dd-aae7-f4b5aeb34606" />
 
 ### 6. Total Refund Value by Refund Mode
 
@@ -259,11 +227,7 @@ GROUP BY refund_mode
 ORDER BY total_refunded DESC;
 ```
 
-| refund_mode | refund_count | total_refunded |
-| --- | --- | --- |
-| Card | 1 | 50000.00 |
-| UPI | 1 | 4000.00 |
-| Store Credit | 1 | 500.00 |
+<img width="341" height="108" alt="set3_q06" src="https://github.com/user-attachments/assets/83c742b1-408a-47dd-b5c3-66cc13b8701f" />
 
 ### 7. Customers Who Purchased but Never Returned Anything
 
@@ -276,10 +240,7 @@ LEFT JOIN returns r ON c.customer_id = r.customer_id
 WHERE r.return_id IS NULL;
 ```
 
-| customer_id | customer_name |
-| --- | --- |
-
-*(0 rows returned)*
+<img width="230" height="56" alt="set3_q07" src="https://github.com/user-attachments/assets/c18164dc-b4c4-4d6a-872f-ec62eb25d010" />
 
 ### 8. Returns Older Than Their Refund Date vs Same/Later Date (Join Check)
 
@@ -292,10 +253,7 @@ FROM returns r
 INNER JOIN refunds rf ON r.return_id = rf.return_id;
 ```
 
-| return_id | return_date | refund_date | processing_days |
-| --- | --- | --- | --- |
-| 201 | 2026-10-10 | 2026-10-12 | 2 |
-| 202 | 2026-10-11 | 2026-10-13 | 2 |
+<img width="416" height="82" alt="set3_q08" src="https://github.com/user-attachments/assets/dd767b3c-358c-44ba-9526-c5f37f3387e1" />
 
 ### 9. Region-Wise Return Quantity Summary
 
@@ -308,10 +266,7 @@ INNER JOIN returns r ON s.sale_id = r.sale_id
 GROUP BY st.region;
 ```
 
-| region | total_returned_qty |
-| --- | --- |
-| South | 3 |
-| West | 1 |
+<img width="224" height="82" alt="set3_q09" src="https://github.com/user-attachments/assets/9f1540b8-113d-475e-a443-baa49f35211a" />
 
 ### 10. All Stores Including Stores with Zero Refunds (RIGHT JOIN)
 
@@ -325,11 +280,7 @@ RIGHT JOIN stores st ON s.store_id = st.store_id
 GROUP BY st.store_id, st.store_name;
 ```
 
-| store_name | total_refund_amount |
-| --- | --- |
-| Chennai Central | 50000.00 |
-| Salem Junction | 4000.00 |
-| Bengaluru Indiranagar | 0.00 |
+<img width="316" height="108" alt="set3_q10" src="https://github.com/user-attachments/assets/60c3f383-4fbe-41e8-8e77-a6db14546894" />
 
 ---
 
@@ -348,10 +299,7 @@ WHERE r.return_id NOT IN (
 );
 ```
 
-| return_id | reason |
-| --- | --- |
-
-*(0 rows returned)*
+<img width="220" height="56" alt="set3_not_in" src="https://github.com/user-attachments/assets/dd15121e-7416-4bc9-af16-93a2de2e2e44" />
 
 *Why?* `x NOT IN (201, 202, NULL)` evaluates to `x <> 201 AND x <> 202 AND x <> NULL`. Because `x <> NULL` is `UNKNOWN`, the entire `WHERE` condition never evaluates to `TRUE`.
 
@@ -369,9 +317,7 @@ WHERE NOT EXISTS (
 );
 ```
 
-| return_id | reason |
-| --- | --- |
-| 203 | Wrong size |
+<img width="220" height="56" alt="set3_not_exists" src="https://github.com/user-attachments/assets/51a5c71e-f512-493e-977c-5fdcf24ccd68" />
 
 ---
 
@@ -403,9 +349,7 @@ WHERE sr.total_refund > ANY (
 );
 ```
 
-| store_name | region | total_refund |
-| --- | --- | --- |
-| Chennai Central | South | 50000.00 |
+<img width="306" height="56" alt="set3_q11" src="https://github.com/user-attachments/assets/0c820a51-e9b3-4fb7-83b2-dc53b10c17e2" />
 
 ### 12. Stores Whose Total Refund Is Greater Than ALL Other Stores in the Same Region
 
@@ -433,10 +377,7 @@ WHERE sr.total_refund > ALL (
 );
 ```
 
-| store_name | region | total_refund |
-| --- | --- | --- |
-| Chennai Central | South | 50000.00 |
-| Bengaluru Indiranagar | West | 0.00 |
+<img width="343" height="82" alt="set3_q12" src="https://github.com/user-attachments/assets/5792c690-e310-489e-b4b8-7369e73f9444" />
 
 ---
 
@@ -462,9 +403,7 @@ HAVING SUM(rf.refund_amount) > (
 );
 ```
 
-| product_name | product_refund_total |
-| --- | --- |
-| Laptop | 50000.00 |
+<img width="277" height="56" alt="set3_q13" src="https://github.com/user-attachments/assets/11ae483d-5901-459a-8d00-fa754270dae1" />
 
 ### 14. Customers Who Returned a Product Priced Higher Than the Overall Average Product Price
 
@@ -485,9 +424,7 @@ WHERE c.customer_id IN (
 );
 ```
 
-| customer_name |
-| --- |
-| Arun |
+<img width="220" height="56" alt="set3_q14" src="https://github.com/user-attachments/assets/b6d5cb31-5591-4c56-a69d-d31a387d10cf" />
 
 ---
 

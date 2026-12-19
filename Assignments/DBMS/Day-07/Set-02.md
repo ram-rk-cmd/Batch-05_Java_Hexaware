@@ -1,19 +1,5 @@
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 2 – Bank Loan Portfolio
-<img width="230" height="56" alt="set2_q13" src="https://github.com/user-attachments/assets/9551d0ab-f5d9-4972-8005-c65323a4f790" />
-<img width="316" height="56" alt="set2_q12" src="https://github.com/user-attachments/assets/d0a5727e-bfc7-4215-aed0-847546712c54" />
-<img width="513" height="82" alt="set2_q11" src="https://github.com/user-attachments/assets/4b6dfc1c-9a1e-41d1-80fc-10de06d17e24" />
-<img width="374" height="82" alt="set2_q10" src="https://github.com/user-attachments/assets/1200a1a3-89e1-42bd-9343-8d37370a1850" />
-<img width="438" height="134" alt="set2_q09" src="https://github.com/user-attachments/assets/3edf35a6-3b6a-40b3-86fa-0ad4ffa14573" />
-<img width="350" height="108" alt="set2_q08" src="https://github.com/user-attachments/assets/2f4bc9a3-db2c-43ce-b1ad-b6af8036b3c2" />
-<img width="396" height="56" alt="set2_q07" src="https://github.com/user-attachments/assets/1c7d402f-0579-4ac2-b5d7-3548b9147714" />
-<img width="418" height="134" alt="set2_q06" src="https://github.com/user-attachments/assets/5093e7f1-a177-4697-849f-0094bd0081dc" />
-<img width="327" height="56" alt="set2_q05" src="https://github.com/user-attachments/assets/4232cd9c-ae71-4af9-a21d-300c2bc5eaf7" />
-<img width="321" height="56" alt="set2_q04" src="https://github.com/user-attachments/assets/dd764861-bf0c-4d0f-ae44-9de90ae6424f" />
-<img width="482" height="134" alt="set2_q03" src="https://github.com/user-attachments/assets/e8d62234-f32f-4a88-9a62-632b488d5f2e" />
-<img width="342" height="82" alt="set2_q02" src="https://github.com/user-attachments/assets/046f3605-59ff-43da-9957-55c048b77839" />
-<img width="690" height="82" alt="set2_q01" src="https://github.com/user-attachments/assets/f79c5e50-4411-46e8-8a0e-b63027b4ae37" />
-<img width="306" height="56" alt="set2_q14" src="https://github.com/user-attachments/assets/b202462b-ce09-4c5e-ab88-ce9ae6c6a382" />
 
 ### Database Setup
 
@@ -138,10 +124,7 @@ INNER JOIN branches b ON l.branch_id = b.branch_id
 WHERE l.overdue_instalments > 3;
 ```
 
-| loan_id | customer_name | branch_name | loan_type | overdue_instalments | loan_amount |
-| --- | --- | --- | --- | --- | --- |
-| 502 | Arun | Salem West | Car Loan | 4 | 800000.00 |
-| 503 | Priya | Salem West | Personal Loan | 5 | 300000.00 |
+<img width="690" height="82" alt="set2_q01" src="https://github.com/user-attachments/assets/f79c5e50-4411-46e8-8a0e-b63027b4ae37" />
 
 ### 2. Customers with Loans in More Than One Branch
 
@@ -155,10 +138,7 @@ GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(DISTINCT l.branch_id) > 1;
 ```
 
-| customer_id | customer_name | branch_count |
-| --- | --- | --- |
-| 1 | Arun | 2 |
-| 2 | Priya | 2 |
+<img width="342" height="82" alt="set2_q02" src="https://github.com/user-attachments/assets/046f3605-59ff-43da-9957-55c048b77839" />
 
 ### 3. Guarantors Who Are Also Borrowers (Self Join via `loans` / `guarantors`)
 
@@ -173,12 +153,7 @@ INNER JOIN customers c ON c.customer_id = g.guarantor_customer_id
 WHERE g.loan_id <> l.loan_id;
 ```
 
-| customer_id | customer_name | guaranteed_loan_id | own_loan_id |
-| --- | --- | --- | --- |
-| 2 | Priya | 501 | 503 |
-| 2 | Priya | 501 | 504 |
-| 1 | Arun | 503 | 501 |
-| 1 | Arun | 503 | 502 |
+<img width="482" height="134" alt="set2_q03" src="https://github.com/user-attachments/assets/e8d62234-f32f-4a88-9a62-632b488d5f2e" />
 
 ### 4. Branches with No Loans (LEFT JOIN)
 
@@ -191,9 +166,7 @@ LEFT JOIN loans l ON b.branch_id = l.branch_id
 WHERE l.loan_id IS NULL;
 ```
 
-| branch_id | branch_name | city |
-| --- | --- | --- |
-| 3 | Coimbatore North | Coimbatore |
+<img width="321" height="56" alt="set2_q04" src="https://github.com/user-attachments/assets/dd764861-bf0c-4d0f-ae44-9de90ae6424f" />
 
 ### 5. Customers with No Loans (LEFT JOIN)
 
@@ -206,9 +179,7 @@ LEFT JOIN loans l ON c.customer_id = l.customer_id
 WHERE l.loan_id IS NULL;
 ```
 
-| customer_id | customer_name | city |
-| --- | --- | --- |
-| 3 | Kavin | Coimbatore |
+<img width="327" height="56" alt="set2_q05" src="https://github.com/user-attachments/assets/4232cd9c-ae71-4af9-a21d-300c2bc5eaf7" />
 
 ### 6. Total Loan Amount and Total Repaid Amount per Loan (LEFT JOIN)
 
@@ -223,12 +194,7 @@ LEFT JOIN repayments r ON l.loan_id = r.loan_id
 GROUP BY l.loan_id, c.customer_name, l.loan_amount;
 ```
 
-| loan_id | customer_name | loan_amount | total_repaid |
-| --- | --- | --- | --- |
-| 501 | Arun | 2500000.00 | 25000.00 |
-| 502 | Arun | 800000.00 | 15000.00 |
-| 503 | Priya | 300000.00 | 10000.00 |
-| 504 | Priya | 600000.00 | 0.00 |
+<img width="418" height="134" alt="set2_q06" src="https://github.com/user-attachments/assets/5093e7f1-a177-4697-849f-0094bd0081dc" />
 
 ### 7. Loans with Zero Repayments Recorded (LEFT JOIN)
 
@@ -243,9 +209,7 @@ LEFT JOIN repayments r ON l.loan_id = r.loan_id
 WHERE r.repayment_id IS NULL;
 ```
 
-| loan_id | customer_name | loan_amount | status |
-| --- | --- | --- | --- |
-| 504 | Priya | 600000.00 | Active |
+<img width="396" height="56" alt="set2_q07" src="https://github.com/user-attachments/assets/1c7d402f-0579-4ac2-b5d7-3548b9147714" />
 
 ### 8. All Branches with Loan Count and Total Exposure (RIGHT JOIN)
 
@@ -258,11 +222,7 @@ RIGHT JOIN branches b ON l.branch_id = b.branch_id
 GROUP BY b.branch_id, b.branch_name;
 ```
 
-| branch_name | total_loans | total_exposure |
-| --- | --- | --- |
-| Chennai Main | 2 | 3100000.00 |
-| Salem West | 2 | 1100000.00 |
-| Coimbatore North | 0 | 0.00 |
+<img width="350" height="108" alt="set2_q08" src="https://github.com/user-attachments/assets/2f4bc9a3-db2c-43ce-b1ad-b6af8036b3c2" />
 
 ### 9. Loans with Their Borrower and Guarantor Names
 
@@ -277,12 +237,7 @@ LEFT JOIN guarantors g ON l.loan_id = g.loan_id
 LEFT JOIN customers g_cust ON g.guarantor_customer_id = g_cust.customer_id;
 ```
 
-| loan_id | borrower_name | guarantor_name | relationship |
-| --- | --- | --- | --- |
-| 501 | Arun | Priya | Sister |
-| 502 | Arun | Kavin | Friend |
-| 503 | Priya | Arun | Colleague |
-| 504 | Priya | NULL | NULL |
+<img width="438" height="134" alt="set2_q09" src="https://github.com/user-attachments/assets/3edf35a6-3b6a-40b3-86fa-0ad4ffa14573" />
 
 ### 10. Active Loans and Latest Repayment Date per Customer
 
@@ -297,10 +252,7 @@ WHERE l.status = 'Active'
 GROUP BY c.customer_name, l.loan_id;
 ```
 
-| customer_name | loan_id | latest_repayment_date |
-| --- | --- | --- |
-| Arun | 501 | 2026-12-04 |
-| Priya | 504 | NULL |
+<img width="374" height="82" alt="set2_q10" src="https://github.com/user-attachments/assets/1200a1a3-89e1-42bd-9343-8d37370a1850" />
 
 ---
 
@@ -323,10 +275,7 @@ HAVING SUM(l.loan_amount) > (
 );
 ```
 
-| customer_id | customer_name | branch_id | customer_branch_exposure |
-| --- | --- | --- | --- |
-| 1 | Arun | 1 | 2500000.00 |
-| 1 | Arun | 2 | 800000.00 |
+<img width="513" height="82" alt="set2_q11" src="https://github.com/user-attachments/assets/4b6dfc1c-9a1e-41d1-80fc-10de06d17e24" />
 
 ### 12. Loans Above the Overall Bank Average Loan Amount (Uncorrelated Subquery)
 
@@ -342,9 +291,7 @@ WHERE l.loan_amount > (
 );
 ```
 
-| loan_id | customer_name | loan_amount |
-| --- | --- | --- |
-| 501 | Arun | 2500000.00 |
+<img width="316" height="56" alt="set2_q12" src="https://github.com/user-attachments/assets/d0a5727e-bfc7-4215-aed0-847546712c54" />
 
 ---
 
@@ -370,9 +317,7 @@ AND NOT EXISTS (
 );
 ```
 
-| customer_id | customer_name |
-| --- | --- |
-| 2 | Priya |
+<img width="230" height="56" alt="set2_q13" src="https://github.com/user-attachments/assets/9551d0ab-f5d9-4972-8005-c65323a4f790" />
 
 ---
 
@@ -397,9 +342,7 @@ HAVING MAX(l.loan_amount) > (
 );
 ```
 
-| branch_id | branch_name | highest_loan |
-| --- | --- | --- |
-| 1 | Chennai Main | 2500000.00 |
+<img width="306" height="56" alt="set2_q14" src="https://github.com/user-attachments/assets/b202462b-ce09-4c5e-ab88-ce9ae6c6a382" />
 
 ---
 
