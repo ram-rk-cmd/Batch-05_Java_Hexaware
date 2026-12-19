@@ -1,5 +1,21 @@
+<img width="224" height="82" alt="set3_q09" src="https://github.com/user-attachments/assets/9f1540b8-113d-475e-a443-baa49f35211a" />
+<img width="416" height="82" alt="set3_q08" src="https://github.com/user-attachments/assets/dd767b3c-358c-44ba-9526-c5f37f3387e1" />
+<img width="230" height="56" alt="set3_q07" src="https://github.com/user-attachments/assets/c18164dc-b4c4-4d6a-872f-ec62eb25d010" />
+<img width="341" height="108" alt="set3_q06" src="https://github.com/user-attachments/assets/83c742b1-408a-47dd-b5c3-66cc13b8701f" />
+<img width="231" height="108" alt="set3_q05" src="https://github.com/user-attachments/assets/a7e93a6b-72ff-46dd-aae7-f4b5aeb34606" />
+<img width="309" height="108" alt="set3_q04" src="https://github.com/user-attachments/assets/b3a99534-b5da-4af0-9395-9e1836613363" />
+<img width="264" height="56" alt="set3_q03" src="https://github.com/user-attachments/assets/7be56ea9-e1d0-49c8-aa92-cc2f0811fd3d" />
+<img width="314" height="56" alt="set3_q02" src="https://github.com/user-attachments/assets/1c2f2dea-1e45-4546-8c24-ac76e0a46b98" />
+<img width="539" height="108" alt="set3_q01" src="https://github.com/user-attachments/assets/16c1abe2-e6a4-44e4-a213-7b87b8dfb5f1" />
+<img width="220" height="56" alt="set3_not_in" src="https://github.com/user-attachments/assets/dd15121e-7416-4bc9-af16-93a2de2e2e44" />
+<img width="220" height="56" alt="set3_not_exists" src="https://github.com/user-attachments/assets/51a5c71e-f512-493e-977c-5fdcf24ccd68" />
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 3 – Retail Returns and Refunds
+<img width="220" height="56" alt="set3_q14" src="https://github.com/user-attachments/assets/b6d5cb31-5591-4c56-a69d-d31a387d10cf" />
+<img width="277" height="56" alt="set3_q13" src="https://github.com/user-attachments/assets/11ae483d-5901-459a-8d00-fa754270dae1" />
+<img width="343" height="82" alt="set3_q12" src="https://github.com/user-attachments/assets/5792c690-e310-489e-b4b8-7369e73f9444" />
+<img width="306" height="56" alt="set3_q11" src="https://github.com/user-attachments/assets/0c820a51-e9b3-4fb7-83b2-dc53b10c17e2" />
+<img width="316" height="108" alt="set3_q10" src="https://github.com/user-attachments/assets/60c3f383-4fbe-41e8-8e77-a6db14546894" />
 
 ### Database Setup
 
