@@ -1,21 +1,5 @@
 ﻿# Day 7 – Joins and Subqueries – MySQL 8.4 LTS
 ## Set 1 – Logistics Shipment Analysis
-<img width="327" height="56" alt="set1_q06" src="https://github.com/user-attachments/assets/d9413f45-d826-408d-a614-8bac01bdb374" />
-<img width="347" height="108" alt="set1_q05" src="https://github.com/user-attachments/assets/3a6066a1-d9d2-472c-aa27-7d762aca962e" />
-<img width="655" height="134" alt="set1_q04" src="https://github.com/user-attachments/assets/5fc4c75c-f6df-47a2-b058-d4329aad5a99" />
-<img width="317" height="108" alt="set1_q03" src="https://github.com/user-attachments/assets/ae68f15d-94b0-4baf-bb7e-5856c60b0a28" />
-<img width="303" height="56" alt="set1_q02" src="https://github.com/user-attachments/assets/bd70d541-8568-4f7a-9b6e-db9935bdda7a" />
-<img width="563" height="82" alt="set1_q01" src="https://github.com/user-attachments/assets/55711c49-4ac2-4c3d-9dca-4bb9aefdcb8a" />
-<img width="220" height="56" alt="set1_q15" src="https://github.com/user-attachments/assets/92a1ea72-69b0-40c7-93df-5a87461094d0" />
-<img width="220" height="82" alt="set1_q14" src="https://github.com/user-attachments/assets/13757508-649e-4e91-ba7e-908e320e2114" />
-<img width="230" height="56" alt="set1_q13" src="https://github.com/user-attachments/assets/f83d1ed8-0b38-487c-9d57-af76a26460b5" />
-<img width="246" height="56" alt="set1_q12" src="https://github.com/user-attachments/assets/2536bffa-a591-480c-a615-fcc165d4f4b9" />
-<img width="230" height="56" alt="set1_q11" src="https://github.com/user-attachments/assets/d7869420-df0a-4a05-b785-98b665fcb7d9" />
-<img width="427" height="108" alt="set1_q10" src="https://github.com/user-attachments/assets/9057a235-9d9c-41bd-8eee-9b07e0f67bda" />
-<img width="309" height="108" alt="set1_q09" src="https://github.com/user-attachments/assets/f251de71-ac28-4e6f-99b0-cf0a8318c584" />
-<img width="514" height="82" alt="set1_q08" src="https://github.com/user-attachments/assets/5c4f6d54-085a-4853-bdd7-1c9e40f73569" />
-<img width="283" height="82" alt="set1_q07" src="https://github.com/user-attachments/assets/992e807e-0580-4da2-82e4-1327dce9a495" />
-
 
 ### Database Setup
 
@@ -155,10 +139,7 @@ WHERE s.delivered_date IS NOT NULL
   AND DATEDIFF(s.delivered_date, s.expected_date) > 2;
 ```
 
-| shipment_id | carrier_name | expected_date | delivered_date | delay_days |
-| --- | --- | --- | --- | --- |
-| 1001 | FastTrack Express | 2026-10-03 | 2026-10-06 | 3 |
-| 1003 | BlueWing Cargo | 2026-10-05 | 2026-10-09 | 4 |
+<img width="563" height="82" alt="set1_q01" src="https://github.com/user-attachments/assets/55711c49-4ac2-4c3d-9dca-4bb9aefdcb8a" />
 
 ### 2. Hubs with No Outbound Shipments (LEFT JOIN)
 
@@ -171,9 +152,7 @@ LEFT JOIN shipments s ON h.hub_id = s.origin_hub_id
 WHERE s.shipment_id IS NULL;
 ```
 
-| hub_id | hub_name | city |
-| --- | --- | --- |
-| 3 | Coimbatore Hub | Coimbatore |
+<img width="303" height="56" alt="set1_q02" src="https://github.com/user-attachments/assets/bd70d541-8568-4f7a-9b6e-db9935bdda7a" />
 
 ### 3. Employees with Their Supervisors (Self Join – LEFT JOIN)
 
@@ -185,11 +164,7 @@ FROM employees e
 LEFT JOIN employees m ON e.supervisor_id = m.employee_id;
 ```
 
-| employee | employee_role | supervisor |
-| --- | --- | --- |
-| Suresh | Regional Manager | Top Level |
-| Meena | Hub Lead | Suresh |
-| Anitha | Dispatcher | Meena |
+<img width="317" height="108" alt="set1_q03" src="https://github.com/user-attachments/assets/ae68f15d-94b0-4baf-bb7e-5856c60b0a28" />
 
 ### 4. All Shipments with Customer Name, Origin Hub, and Destination Hub (INNER JOIN)
 
@@ -207,12 +182,7 @@ INNER JOIN hubs dh ON s.dest_hub_id = dh.hub_id
 ORDER BY s.shipment_id;
 ```
 
-| shipment_id | customer_name | origin_hub | destination_hub | shipping_cost | status |
-| --- | --- | --- | --- | --- | --- |
-| 1001 | Arun | Chennai Hub | Chennai Hub | 1200.00 | Delivered |
-| 1002 | Arun | Chennai Hub | Salem Hub | 1800.00 | Delivered |
-| 1003 | Arun | Salem Hub | Coimbatore Hub | 2500.00 | Delivered |
-| 1004 | Priya | Salem Hub | Chennai Hub | 1500.00 | In Transit |
+<img width="655" height="134" alt="set1_q04" src="https://github.com/user-attachments/assets/5fc4c75c-f6df-47a2-b058-d4329aad5a99" />
 
 ### 5. All Carriers and Their Total Shipments, Including Unused Carriers (RIGHT JOIN)
 
@@ -225,11 +195,7 @@ RIGHT JOIN carriers c ON s.carrier_id = c.carrier_id
 GROUP BY c.carrier_id, c.carrier_name;
 ```
 
-| carrier_id | carrier_name | total_shipments |
-| --- | --- | --- |
-| 101 | FastTrack Express | 2 |
-| 102 | BlueWing Cargo | 2 |
-| 103 | SwiftLine Logistics | 0 |
+<img width="347" height="108" alt="set1_q05" src="https://github.com/user-attachments/assets/3a6066a1-d9d2-472c-aa27-7d762aca962e" />
 
 ### 6. Customers with No Shipments (LEFT JOIN)
 
@@ -242,9 +208,7 @@ LEFT JOIN shipments s ON cu.customer_id = s.customer_id
 WHERE s.shipment_id IS NULL;
 ```
 
-| customer_id | customer_name | city |
-| --- | --- | --- |
-| 3 | Kavin | Coimbatore |
+<img width="327" height="56" alt="set1_q06" src="https://github.com/user-attachments/assets/d9413f45-d826-408d-a614-8bac01bdb374" />
 
 ### 7. Shipments That Have No Delivery Events Recorded (LEFT JOIN)
 
@@ -257,10 +221,7 @@ LEFT JOIN delivery_events de ON s.shipment_id = de.shipment_id
 WHERE de.event_id IS NULL;
 ```
 
-| shipment_id | status | ship_date |
-| --- | --- | --- |
-| 1002 | Delivered | 2026-10-02 |
-| 1004 | In Transit | 2026-10-05 |
+<img width="283" height="82" alt="set1_q07" src="https://github.com/user-attachments/assets/992e807e-0580-4da2-82e4-1327dce9a495" />
 
 ### 8. Total Revenue and Average Shipping Cost per Carrier (INNER JOIN)
 
@@ -275,10 +236,7 @@ GROUP BY c.carrier_id, c.carrier_name
 ORDER BY total_revenue DESC;
 ```
 
-| carrier_name | shipments_count | total_revenue | avg_shipping_cost |
-| --- | --- | --- | --- |
-| BlueWing Cargo | 2 | 4000.00 | 2000.00 |
-| FastTrack Express | 2 | 3000.00 | 1500.00 |
+<img width="514" height="82" alt="set1_q08" src="https://github.com/user-attachments/assets/5c4f6d54-085a-4853-bdd7-1c9e40f73569" />
 
 ### 9. Pairs of Employees Working in the Same Hub (Self Join – INNER JOIN)
 
@@ -293,11 +251,7 @@ INNER JOIN employees e2
 INNER JOIN hubs h ON e1.hub_id = h.hub_id;
 ```
 
-| employee_1 | employee_2 | hub_name |
-| --- | --- | --- |
-| Suresh | Meena | Chennai Hub |
-| Suresh | Anitha | Chennai Hub |
-| Meena | Anitha | Chennai Hub |
+<img width="309" height="108" alt="set1_q09" src="https://github.com/user-attachments/assets/f251de71-ac28-4e6f-99b0-cf0a8318c584" />
 
 ### 10. All Destination Hubs with Latest Delivery Date (RIGHT JOIN)
 
@@ -310,11 +264,7 @@ RIGHT JOIN hubs dh ON s.dest_hub_id = dh.hub_id
 GROUP BY dh.hub_id, dh.hub_name;
 ```
 
-| destination_hub | inbound_shipments | latest_delivery_date |
-| --- | --- | --- |
-| Chennai Hub | 2 | 2026-10-06 |
-| Salem Hub | 1 | 2026-10-04 |
-| Coimbatore Hub | 1 | 2026-10-09 |
+<img width="427" height="108" alt="set1_q10" src="https://github.com/user-attachments/assets/9057a235-9d9c-41bd-8eee-9b07e0f67bda" />
 
 ---
 
@@ -338,9 +288,7 @@ WHERE NOT EXISTS (
 );
 ```
 
-| customer_id | customer_name |
-| --- | --- |
-| 1 | Arun |
+<img width="230" height="56" alt="set1_q11" src="https://github.com/user-attachments/assets/d7869420-df0a-4a05-b785-98b665fcb7d9" />
 
 ### 12. Carriers Whose Average Delay Is Above the Overall Average (Subquery with AVG)
 
@@ -358,9 +306,7 @@ HAVING AVG(DATEDIFF(s.delivered_date, s.expected_date)) > (
 );
 ```
 
-| carrier_name | avg_delay_days |
-| --- | --- |
-| BlueWing Cargo | 4.00 |
+<img width="246" height="56" alt="set1_q12" src="https://github.com/user-attachments/assets/2536bffa-a591-480c-a615-fcc165d4f4b9" />
 
 ### 13. Customers Who Have Shipped Using `FastTrack Express` (IN)
 
@@ -376,9 +322,7 @@ WHERE customer_id IN (
 );
 ```
 
-| customer_id | customer_name |
-| --- | --- |
-| 1 | Arun |
+<img width="230" height="56" alt="set1_q13" src="https://github.com/user-attachments/assets/f83d1ed8-0b38-487c-9d57-af76a26460b5" />
 
 ### 14. Shipments Costing More Than ANY Shipment Sent from `Salem Hub` (ANY)
 
@@ -394,10 +338,7 @@ WHERE shipping_cost > ANY (
 );
 ```
 
-| shipment_id | shipping_cost |
-| --- | --- |
-| 1002 | 1800.00 |
-| 1003 | 2500.00 |
+<img width="220" height="82" alt="set1_q14" src="https://github.com/user-attachments/assets/13757508-649e-4e91-ba7e-908e320e2114" />
 
 ### 15. Shipments Costing More Than ALL Shipments by `FastTrack Express` (ALL)
 
@@ -413,9 +354,7 @@ WHERE shipping_cost > ALL (
 );
 ```
 
-| shipment_id | shipping_cost |
-| --- | --- |
-| 1003 | 2500.00 |
+<img width="220" height="56" alt="set1_q15" src="https://github.com/user-attachments/assets/92a1ea72-69b0-40c7-93df-5a87461094d0" />
 
 ---
 
@@ -491,11 +430,6 @@ WHERE s.shipping_cost = (
 )
 ORDER BY h.hub_name;
 ```
-
-| origin_hub | shipment_id | second_highest_cost |
-| --- | --- | --- |
-| Chennai Hub | 1001 | 1200.00 |
-| Salem Hub | 1004 | 1500.00 |
 
 ---
 
